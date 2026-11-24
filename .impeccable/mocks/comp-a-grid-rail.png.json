@@ -1,0 +1,11 @@
+{
+  "prompt": "Flat UI screenshot of one mobile screen, exported at portrait phone size and filling the image edge to edge. This is JomJimat, a Malaysian personal-finance app's transaction-entry screen. Nothing is held: no phone hardware, no hand, no desk, no browser chrome, no shadow around the frame — just the screen itself, with a small phone status bar at the top.\n\nThe category grid is exactly five rows of three. Each category is a wide, short plate — about three times wider than it is tall — with a small single-weight line icon at its left and the category name on the same line at its right. Never a square tile, never an icon above its label, never a fourth column. Row 1: Groceries (selected: pale blue fill, blue border, blue label), Dining out, Transport. Row 2: Petrol, Bills, Mobile plan. Row 3: Health, Household, Shopping. Row 4: Kids, Gifts, Fees. Row 5: Savings, Insurance, Other. Below the grid is a large, deliberately empty white middle.\n\nAt the foot, right-aligned: a small status line \"Pending · Receipt\" in amber and gray, the amount \"RM32.40\" with a small RM prefix, then the remark \"Lunch with Aisyah\". Below that, a flat four-row keypad with no key cards: rows 1 2 3 / 4 5 6 / 7 8 9 / 0 . and, in a narrow column at the right of the digits, plus, minus and backspace. The last row also holds a blue check that saves and, beside it, a double check that saves and starts another entry. To the right of the keypad runs a narrow column of four small chips, one per keypad row: Today, Personal, Maybank, and an ellipsis.\n\nTop row: a back chevron, a three-part Expense / Income / Transfer segmented control with Expense selected, and a gear.\n\nWhite ground, light-gray wells, near-black ink, muted gray secondary text, one blue spent only on selection and save, amber only for Pending. System UI typeface, tabular figures, hairline borders, 12px corners. A shipped screen, finished, everything at real reading size.",
+  "model": "google/nano-banana-pro",
+  "provider": "deepinfra",
+  "size": "9:16",
+  "background": "opaque",
+  "seed": null,
+  "mimeType": "image/png",
+  "createdAt": "2026-11-10T01:39:28.256Z",
+  "costUsd": 0.141176
+}

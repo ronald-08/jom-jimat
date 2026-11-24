@@ -39,3 +39,22 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Spec-Driven Development (spec-kit)
+
+This project uses [GitHub Spec Kit](https://github.com/github/spec-kit) v1.4.4. Prompts live in
+`.pi/prompts/` and scaffolding in `.specify/`: `memory/constitution.md` (project principles),
+`templates/` (spec, plan, tasks, checklist) and `scripts/bash/` (feature scaffolding,
+prerequisites, template resolution). Feature work lands in `specs/NNN-<short-name>/`.
+
+Flow, in order: `/speckit.constitution` once, then `/speckit.specify` → `/speckit.clarify`
+(optional) → `/speckit.plan` → `/speckit.tasks` → `/speckit.analyze` (optional) →
+`/speckit.implement`. `/speckit.checklist` and `/speckit.converge` are the remaining helpers.
+
+`PRODUCT.md`, `PROJECT_SPEC.md` and `TECH_STACK.md` predate spec-kit and stay the source of truth
+for the MVP; a spec-kit feature should reference them rather than restate them. Re-install or
+upgrade with:
+
+```bash
+uvx --python 3.13 --from git+https://github.com/github/spec-kit.git@v1.4.4 specify init . --here --integration pi --script sh
+```
