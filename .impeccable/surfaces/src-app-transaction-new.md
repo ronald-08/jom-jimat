@@ -27,17 +27,21 @@ go" at a glance, and the screen is quiet enough that the amount is the loudest t
 
 - **Top row:** back chevron · Expense / Income / Transfer segmented control · gear.
   The gear owns all category and subcategory management. No management card in the grid.
-- **Category grid:** 3 per row, 42pt rows, icon + name, top-aligned, scrolls inside its own region.
-  Personally ordered. A chevron appears **only** on categories that have subcategories.
+- **Category grid:** 3 per row, icon and name on the same line, a caret at the end of every category
+  for selecting or managing subcategories. Scrolls inside its own region. Personally ordered.
   No category is preselected unless a previous transaction supplies one.
 - **Middle:** deliberately empty. It is where the screen breathes; do not fill it.
-- **Bottom block, right-aligned:** a 9pt label row (`PENDING · RECEIPT · SPLIT · RM x LEFT`), the amount
-  with `RM`, the remark, then the keypad.
-- **Keypad:** four flat rows, numerals only, no per-key cards. Operator column `+ − ⌫`. Bottom-right
-  carries two commit actions side by side: `✓` saves and closes; the double-tick saves and opens a
-  fresh entry. `✓` disables while a split is unbalanced.
-- **Rail beside the keypad,** four chips aligned to the keypad rows: date · book · account · `⋯`.
-  A book is a real grouping (Personal, Business); accounts belong to one.
+- **Bottom block, two columns:** the amount sits left with the calculator; the remark sits right with
+  the metadata column. Both columns share the four keypad rows.
+- **Status row:** `PENDING · RECEIPT · SPLIT · RM x LEFT` appears only when one of those states is set,
+  in a row above the amount and remark. Reimbursement is not an MVP state; it is only an on-demand
+  chip if the product later adds it.
+- **Keypad:** four flat rows, numerals only, no per-key cards. Operator column `+ − ⌫ ✓✓`; the bottom
+  row's third key is single `✓` and its fourth is `✓✓`. Single saves and closes; double saves and opens
+  a fresh entry. No `00` key and no action row below the keypad. Both disables while a split is
+  unbalanced.
+- **Metadata column beside the keypad,** four chips aligned to the keypad rows: date · Ledger ·
+  account · `⋯`. Ledger is the UI name for a book (Personal, Business); accounts belong to one.
 - **The `⋯` sheet** holds pending, split and receipt. The control is a sheet; the *state* is the label
   row above the amount.
 - **Transfer** swaps the grid for source/destination accounts; the rest of the screen is unchanged.
@@ -46,8 +50,14 @@ go" at a glance, and the screen is quiet enough that the amount is the loudest t
 
 ## Scope and boundaries
 
-In scope: create/edit/transfer, its states, the `⋯` sheet contents, the label row.
-Out of scope: category management screens, the transaction list, and the list's summary sheet.
+In scope: create/edit/transfer structure. For expense, the extra data in focus is split allocation,
+pending/completed state with date, receipt attachment, and refund linked to the original expense.
+Split UX is decided: selecting Split in the `⋯` sheet turns the entry screen into a two-pane mode.
+Selected allocations sit in the left pane with subcategories indented under their parent; the
+remaining categories sit in the right pane; the keypad stays at the bottom and edits the highlighted
+allocation.
+Out of scope: detailed extra-data designs for income and transfer, category management screens, the
+transaction list, and the list's summary sheet.
 
 Anti-goals: dense chrome, boxed keypad cards, a visible camera button, a persistent options strip,
 management actions inside the grid, decoration in the empty middle.
@@ -84,10 +94,11 @@ leaves with the number right. They should never be able to say what the app look
 was quick.
 
 **FIRST VIEWPORT.** 390×844. Back chevron, three-part segmented control centred, gear right, all on one
-48pt row. Below it fifteen 44pt category plates, three per row, 8pt gaps, top-aligned, the selected one
-tinted `#EFF4FF` with a blue hairline. At the foot: 10pt status labels flush right, the amount at
-38/700 right-aligned, the remark under it, then four keypad rows with the date · book · account · ⋯
-rail beside them, commit bottom-right.
+48pt row. Below it category plates, three per row, icon and name on one line with a caret at the end,
+the selected one tinted `#EFF4FF` with a blue hairline. At the foot: amount at 38/700 left-aligned above
+the keypad, remark right-aligned above the date · Ledger · account · ⋯ column; status chips only when
+set, in a row above both. The bottom keypad row carries single `✓` and double `✓✓`; no separate action
+row and no `00`.
 
 **FORM.** The category standard — the standing exit, taken deliberately: no irony, no smuggled quirk.
 Not on the ordered list; it is the door offered to every round. `seed: 7e3fd7e29e27d0d8`.
